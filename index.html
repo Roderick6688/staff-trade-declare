@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panorama United Asset Management Limited - PA Dealing Self-Declaration</title>
+  <!-- Load Tailwind CSS for responsive layout and clean corporate styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2537;
+      --navy-mid: #1A3A54;
+      --gold: #B08D57;
+      --gold-soft: #C8AB78;
+      --gold-tint: #FBF8F3;
+      --slate: #4A5568;
+      --border: #D5DCE4;
+      --border-light: #E8ECF1;
+      --bg-page: #F2F4F7;
+    }
+
+    body {
+      font-family: "Inter", "STXihei", "华文细黑", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1E293B;
+      background-color: var(--bg-page);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-display {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", "STXihei", "华文细黑", serif;
+    }
+
+    /* A4 Form Container — Luxury Boutique Sheet */
+    .form-sheet {
+      max-width: 210mm;
+      margin: 24px auto 48px auto;
+      background: #FFFFFF;
+      box-shadow: 0 20px 50px rgba(15, 37, 55, 0.10), 0 1px 3px rgba(15, 37, 55, 0.06);
+      border: 1px solid #DDE3EA;
+      border-radius: 4px;
+      overflow: visible;
+    }
+
+    /* Subtle Gold Accent Rule */
+    .gold-rule {
+      height: 2px;
+      background: linear-gradient(90deg, #B08D57 0%, #DFC8A0 50%, #B08D57 100%);
+    }
+
+    /* Section Header — Editorial Boutique Style */
+    .section-header {
+      background: #FFFFFF;
+      border-bottom: 1.5px solid var(--navy);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .section-index {
+      display: inline-block;
+      color: var(--gold);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-right: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Bilingual line-broken helper */
+    .bi-en {
+      display: block;
+      font-weight: 600;
+      color: #0F2537;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+    }
+    .bi-zh {
+      display: block;
+      font-weight: 400;
+      color: #64748B;
+      font-size: 0.88em;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    /* Dashed handwritten signature box (screen) */
+    .sig-box {
+      display: block;
+      width: 100%;
+      height: 76px;
+      min-height: 76px;
+      border: 1.5px dashed #94A3B8;
+      border-radius: 4px;
+      background-color: #FAFBFD;
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+
+    /* Section 3 validation borders */
+    .section3-required-border {
+      border: 1.5px solid #B91C1C !important;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.10);
+    }
+    .section3-valid-border {
+      border: 1.5px solid #15803D !important;
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.10);
+    }
+
+    /* Fixed-position Help Popover (Direct child of body) */
+    #exemptPopover {
+      position: fixed;
+      z-index: 99999;
+      display: none;
+      width: 316px;
+      max-width: calc(100vw - 24px);
+      background: #0F2537;
+      color: #F8FAFC;
+      border: 1px solid #B08D57;
+      border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(15, 37, 55, 0.28);
+      padding: 14px 16px;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    /* Print Styling for crisp A4 Portrait & minimal ink usage (strictly <= 2 pages) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 7mm 9mm;
+      }
+      html,
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 8.2pt !important;
+        line-height: 1.2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print,
+      #addRowBtn,
+      #removeRowBtn,
+      #exemptHelpBtn,
+      #exemptPopover {
+        display: none !important;
+      }
+      .form-sheet {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+      /* Force Section 01 and Section 04 grids to remain 2 columns side-by-side in print */
+      .md\:grid-cols-2,
+      .print-two-col {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .md\:col-span-2 {
+        grid-column: span 2 / span 2 !important;
+      }
+      .sm\:grid-cols-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      header {
+        padding: 6px 8px 6px 8px !important;
+        border-top-width: 2px !important;
+      }
+      header h1 {
+        font-size: 14pt !important;
+        line-height: 1.15 !important;
+      }
+      header h2 {
+        font-size: 9.5pt !important;
+        line-height: 1.2 !important;
+      }
+      header .mt-4 {
+        margin-top: 6px !important;
+        padding-top: 5px !important;
+      }
+      .gold-rule {
+        height: 1.5px !important;
+      }
+      .form-sheet > div.px-7.py-3 {
+        padding: 5px 8px !important;
+        font-size: 7.4pt !important;
+        line-height: 1.22 !important;
+      }
+      .form-sheet > div.px-7.py-5 {
+        padding: 6px 8px !important;
+      }
+      .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 8px !important;
+      }
+      .section-header {
+        padding-bottom: 3px !important;
+        margin-bottom: 5px !important;
+        border-bottom-width: 1px !important;
+      }
+      .section-index {
+        font-size: 11pt !important;
+        margin-right: 5px !important;
+      }
+      .section-header h3 {
+        font-size: 9pt !important;
+        line-height: 1.18 !important;
+      }
+      .section-header .text-\[11px\] {
+        font-size: 7.2pt !important;
+      }
+      .p-3\.5 {
+        padding: 4px 6px !important;
+      }
+      .p-4 {
+        padding: 5px 7px !important;
+      }
+      .p-5 {
+        padding: 6px 8px !important;
+      }
+      .gap-3\.5 {
+        gap: 6px !important;
+      }
+      .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 6px !important;
+      }
+      table {
+        font-size: 7.3pt !important;
+        line-height: 1.2 !important;
+      }
+      th,
+      td {
+        padding: 3.5px 5px !important;
+      }
+      tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      thead {
+        display: table-header-group;
+      }
+      input[type="text"],
+      input[type="date"],
+      select {
+        border: 1px solid #CBD5E1 !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        box-shadow: none !important;
+        padding: 2px 4px !important;
+        font-size: 7.8pt !important;
+        line-height: 1.15 !important;
+        min-height: 20px !important;
+      }
+      .sig-box,
+      .signature-box {
+        display: block !important;
+        width: 100% !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        border: 1px dashed #64748B !important;
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin-top: 3px !important;
+        margin-bottom: 6px !important;
+        padding: 4px 6px !important;
+      }
+      #section3A,
+      #section3Container,
+      .sig-box,
+      .signature-box {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      section:last-of-type {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      header,
+      .thead-ink-save,
+      .bg-white,
+      .bg-\[\#FBF8F3\],
+      .bg-\[\#FBFBFD\],
+      .bg-\[\#F8FAFC\] {
+        background-color: #FFFFFF !important;
+        background: #FFFFFF !important;
+      }
+      .section3-required-border,
+      .section3-valid-border {
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Toolbar (Hidden when printing) -->
+  <div class="no-print sticky top-0 z-30 bg-[#0F2537] text-white border-b border-[#B08D57]/50 shadow-lg">
+    <div class="max-w-[210mm] mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="leading-tight">
+        <span class="block text-sm font-semibold tracking-wide text-white">Panorama United Asset Management Limited <span class="text-[#C8AB78] font-normal ml-1">| CE: BTL029</span></span>
+        <span class="block text-[11px] text-slate-300 mt-0.5">上策資產管理有限公司 — 个人账户交易及无交易自我声明书</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          id="resetBtn"
+          class="px-3.5 py-1.5 text-xs font-medium bg-white/5 hover:bg-white/15 border border-white/25 rounded transition leading-tight text-center"
+        >
+          <span class="block">Reset Form</span>
+          <span class="block text-[10px] text-slate-300">重置表单</span>
+        </button>
+        <button
+          type="button"
+          id="printBtn"
+          class="px-4 py-1.5 text-xs font-semibold bg-[#B08D57] text-white hover:bg-[#9E7C48] rounded shadow transition leading-tight text-center"
+        >
+          <span class="block">Print / Save as PDF</span>
+          <span class="block text-[10px] text-[#FAF3E8]">打印 / 导出为 PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Bilingual Validation Warning Banner (Hidden by default & on print) -->
+  <div id="validationBanner" class="no-print hidden max-w-[210mm] mx-auto mt-4 px-4">
+    <div class="bg-red-50 border-l-4 border-red-700 text-red-900 p-3.5 rounded shadow-sm flex items-start justify-between gap-3">
+      <div class="text-xs leading-relaxed">
+        <p class="font-semibold">Validation Required: You selected an exception / transaction / new account / change in Section 2. Please complete Section 3 with meaningful details (not blank or "N/A") before printing or saving as PDF.</p>
+        <p class="mt-1 text-red-800">校验提示：您在第 2 部分选择了存在交易、新增账户、异常或变更。请先在第 3 部分如实填写具体明细（不能留空或仅填 "N/A"），然后再打印或导出 PDF。</p>
+      </div>
+      <button type="button" id="closeBannerBtn" class="text-red-500 hover:text-red-800 font-bold text-base leading-none px-1">&times;</button>
+    </div>
+  </div>
+
+  <!-- Main Printable Form Container -->
+  <form id="declarationForm" class="form-sheet" onsubmit="return false;">
+
+    <!-- HEADER BANNER — Ink-Saving Boutique Private Bank Aesthetic -->
+    <header class="bg-white text-[#0F2537] px-7 py-5 relative border-t-4 border-[#0F2537]">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#B08D57] font-semibold mb-1">
+            Confidential Compliance Declaration
+          </p>
+          <h1 class="font-serif-display text-2xl sm:text-[26px] font-bold tracking-wide leading-tight text-[#0F2537]">
+            Panorama United Asset Management Limited
+          </h1>
+          <p class="text-sm sm:text-base font-medium text-slate-600 tracking-wider mt-0.5">
+            上策資產管理有限公司
+          </p>
+        </div>
+        <div class="sm:text-right border border-[#B08D57] bg-white rounded px-3.5 py-2 self-start">
+          <span class="block text-[10px] uppercase tracking-[0.16em] text-[#B08D57] font-semibold">SFC CE Reference</span>
+          <span class="block text-sm font-bold tracking-widest text-[#0F2537] mt-0.5">BTL029</span>
+          <span class="block text-[10px] text-slate-500 mt-0.5">证监会中央编号</span>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3.5 border-t border-[#D5DCE4]">
+        <h2 class="text-sm sm:text-base font-semibold tracking-[0.05em] uppercase text-[#0F2537] leading-snug">
+          <span class="block">Employee Personal Account Dealing &amp; No-Transaction Self-Declaration</span>
+          <span class="block text-[13px] font-medium text-slate-600 tracking-normal normal-case mt-0.5">持牌员工个人账户交易及无交易自我声明书</span>
+        </h2>
+        <p class="text-[11px] text-slate-600 mt-1.5">
+          <span class="block">SFC Regulated Activities: Type 4 &amp; Type 9</span>
+          <span class="block text-slate-500">受规管活动：第 4 类（就证券提供意见）及第 9 类（提供资产管理）</span>
+        </p>
+      </div>
+    </header>
+    <div class="gold-rule"></div>
+
+    <!-- Compliance Notice -->
+    <div class="px-7 py-3 bg-white border-b border-[#E8ECF1] text-[10.5px] leading-snug text-[#334155]">
+      <p>
+        <strong class="text-[#0F2537] uppercase tracking-wide text-[10px]">Compliance Notice —</strong>
+        This declaration is issued pursuant to <strong>Paragraph 12.2 of the SFC Code of Conduct</strong> (Employee Dealings) and <strong>Paragraph 3.9 of the Fund Manager Code of Conduct (FMCC)</strong>. All Licensed Representatives, Responsible Officers, and relevant staff must complete, sign, and submit this form to Compliance for record-keeping.
+      </p>
+      <p class="mt-1 text-[#5C6672]">
+        <strong class="text-[#0F2537]">合规说明：</strong>
+        本声明依据香港证监会<strong>《操守准则》第 12.2 条</strong>（雇员交易）及<strong>《基金经理操守准则》第 3.9 条</strong>制定。所有持牌代表、负责人员及相关员工须如实填写、签署并提交予合规部归档备查。
+      </p>
+    </div>
+
+    <div class="px-7 py-5 space-y-5">
+
+      <!-- SECTION 1: EMPLOYEE & REPORTING PERIOD DETAILS -->
+      <section>
+        <div class="section-header">
+          <h3 class="text-sm font-semibold text-[#0F2537] leading-tight">
+            <span class="flex items-baseline">
+              <span class="section-index">01</span>
+              <span>
+                <span class="block tracking-wide">Employee &amp; Reporting Period Details</span>
+                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">员工及申报周期信息</span>
+              </span>
+            </span>
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 border border-[#D5DCE4] rounded overflow-visible bg-white">
+          <!-- Employee Name -->
+          <div class="p-3.5 border-b md:border-r border-[#E8ECF1]">
+            <label for="employeeName" class="block text-xs mb-1.5">
+              <span class="bi-en">Employee Name</span>
+              <span class="bi-zh">员工姓名</span>
+            </label>
+            <input
+              type="text"
+              id="employeeName"
+              name="employeeName"
+              placeholder="e.g. Chan Tai Man / 陈大文"
+              class="w-full px-3 py-1.5 text-sm border rounded bg-white"
+            />
+          </div>
+
+          <!-- SFC CE Number -->
+          <div class="p-3.5 border-b border-[#E8ECF1]">
+            <label for="ceNumber" class="block text-xs mb-1.5">
+              <span class="bi-en">SFC CE Number</span>
+              <span class="bi-zh">证监会中央编号</span>
+            </label>
+            <input
+              type="text"
+              id="ceNumber"
+              name="ceNumber"
+              placeholder="e.g. BXY789 (or N/A)"
+              class="w-full px-3 py-1.5 text-sm border rounded bg-white"
+            />
+          </div>
+
+          <!-- Position (Dropdown) -->
+          <div class="p-3.5 border-b md:border-r border-[#E8ECF1]">
+            <label for="position" class="block text-xs mb-1.5">
+              <span class="bi-en">Position</span>
+              <span class="bi-zh">职位</span>
+            </label>
+            <select
+              id="position"
+              name="position"
+              class="w-full px-3 py-1.5 text-sm border rounded bg-white"
+            >
+              <option value="">-- Select / 请选择 --</option>
+              <option value="Executive Director / 執行董事">Executive Director / 執行董事</option>
+              <option value="Non-executive Director / 非執行董事">Non-executive Director / 非執行董事</option>
+              <option value="Investment Manager / 投資經理">Investment Manager / 投資經理</option>
+              <option value="Operation Manager / 營運經理">Operation Manager / 營運經理</option>
+              <option value="Executive / 行政人員">Executive / 行政人員</option>
+            </select>
+          </div>
+
+          <!-- Licensed Role (Dropdown) -->
+          <div class="p-3.5 border-b border-[#E8ECF1]">
+            <label for="licensedRole" class="block text-xs mb-1.5">
+              <span class="bi-en">Licensed Role</span>
+              <span class="bi-zh">持牌身份</span>
+            </label>
+            <select
+              id="licensedRole"
+              name="licensedRole"
+              class="w-full px-3 py-1.5 text-sm border rounded bg-white"
+            >
+              <option value="">-- Select / 请选择 --</option>
+              <option value="Responsible Officer">Responsible Officer</option>
+              <option value="Representative">Representative</option>
+              <option value="Unlicensed">Unlicensed</option>
+            </select>
+          </div>
+
+          <!-- Regulated Activities (Dropdown) -->
+          <div class="p-3.5 border-b md:border-r border-[#E8ECF1]">
+            <label for="regulatedActivities" class="block text-xs mb-1.5">
+              <span class="bi-en">Regulated Activities</span>
+              <span class="bi-zh">持牌类别</span>
+            </label>
+            <select
+              id="regulatedActivities"
+              name="regulatedActivities"
+              class="w-full px-3 py-1.5 text-sm border rounded bg-white"
+            >
+              <option value="">-- Select / 请选择 --</option>
+              <option value="#4&#9">#4&amp;#9</option>
+              <option value="#4">#4</option>
+              <option value="#9">#9</option>
+              <option value="none">none</option>
+            </select>
+          </div>
+
+          <!-- Reporting Period (Defaults to Semi-Annual / 半年) -->
+          <div class="p-3.5 border-b border-[#E8ECF1]">
+            <label for="reportingPeriod" class="block text-xs mb-1.5">
+              <span class="bi-en">Reporting Period</span>
+              <span class="bi-zh">申报周期</span>
+            </label>
+            <input
+              type="text"
+              id="reportingPeriod"
+              name="reportingPeriod"
+              value="Semi-Annual / 半年"
+              readonly
+              class="w-full px-3 py-1.5 text-sm border rounded bg-[#F8FAFC] text-[#0F2537] font-medium cursor-not-allowed"
+            />
+          </div>
+
+          <!-- Period Dates: Strict 2-Column Left/Right Split -->
+          <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 print-two-col bg-[#FBFBFD]">
+            <!-- Left Column: Year / 年度 & Half-Year / 半年 -->
+            <div class="p-3.5 border-b md:border-b-0 md:border-r border-[#E8ECF1] space-y-3">
+              <div>
+                <label for="periodYear" class="block text-xs mb-1.5">
+                  <span class="bi-en">Year</span>
+                  <span class="bi-zh">年度</span>
+                </label>
+                <select
+                  id="periodYear"
+                  name="periodYear"
+                  class="w-full px-3 py-1.5 text-sm border rounded bg-white"
+                >
+                  <option value="">-- Select / 请选择 --</option>
+                  <option value="2022">2022</option>
+                  <option value="2023">2023</option>
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
+                  <option value="2030">2030</option>
+                  <option value="2031">2031</option>
+                  <option value="2032">2032</option>
+                  <option value="2033">2033</option>
+                  <option value="2034">2034</option>
+                  <option value="2035">2035</option>
+                </select>
+              </div>
+              <div>
+                <label for="periodHalf" class="block text-xs mb-1.5">
+                  <span class="bi-en">Half-Year</span>
+                  <span class="bi-zh">半年</span>
+                </label>
+                <select
+                  id="periodHalf"
+                  name="periodHalf"
+                  class="w-full px-3 py-1.5 text-sm border rounded bg-white"
+                >
+                  <option value="">-- Select / 请选择 --</option>
+                  <option value="H1">H1 (Jan – Jun) / 上半年</option>
+                  <option value="H2">H2 (Jul – Dec) / 下半年</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Right Column: Auto-generated Start Date / 开始日期 & End Date / 终止日期 -->
+            <div class="p-3.5 space-y-3">
+              <div>
+                <label for="startDate" class="block text-xs mb-1.5">
+                  <span class="bi-en">Start Date</span>
+                  <span class="bi-zh">开始日期</span>
+                </label>
+                <input
+                  type="text"
+                  id="startDate"
+                  name="startDate"
+                  readonly
+                  placeholder="YYYY-MM-DD"
+                  class="w-full px-3 py-1.5 text-sm border rounded bg-[#F8FAFC] text-slate-700 cursor-not-allowed"
+                />
+              </div>
+              <div>
+                <label for="endDate" class="block text-xs mb-1.5">
+                  <span class="bi-en">End Date</span>
+                  <span class="bi-zh">终止日期</span>
+                </label>
+                <input
+                  type="text"
+                  id="endDate"
+                  name="endDate"
+                  readonly
+                  placeholder="YYYY-MM-DD"
+                  class="w-full px-3 py-1.5 text-sm border rounded bg-[#F8FAFC] text-slate-700 cursor-not-allowed"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: PERSONAL ACCOUNT DEALING & COMPLIANCE DECLARATIONS -->
+      <section>
+        <div class="section-header">
+          <h3 class="text-sm font-semibold text-[#0F2537] leading-tight">
+            <span class="flex items-baseline">
+              <span class="section-index">02</span>
+              <span>
+                <span class="block tracking-wide">Personal Account Dealing &amp; Compliance Declarations</span>
+                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">个人交易及合规自查声明</span>
+              </span>
+            </span>
+          </h3>
+          <div class="text-right text-[10px] text-slate-500 leading-tight hidden sm:block">
+            <span class="block font-medium text-[#0F2537]">Single Choice per Item</span>
+            <span class="block">各项均为单选</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-[#D5DCE4] rounded">
+          <table class="w-full text-[11px] border-collapse">
+            <thead class="thead-ink-save">
+              <tr>
+                <th class="px-2 py-2 border-r border-[#D5DCE4] w-[7%] text-center">
+                  <span class="block font-semibold text-[#0F2537]">Item</span>
+                  <span class="block font-normal text-[9.5px] text-slate-500">序号</span>
+                </th>
+                <th class="px-2.5 py-2 border-r border-[#D5DCE4] w-[71%] text-left">
+                  <span class="block font-semibold text-[#0F2537]">Declaration Statement</span>
+                  <span class="block font-normal text-[9.5px] text-slate-500">声明内容</span>
+                </th>
+                <th class="px-2 py-2 w-[22%] text-left">
+                  <span class="block font-semibold text-[#0F2537]">Selection</span>
+                  <span class="block font-normal text-[9.5px] text-slate-500">勾选（单选）</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E8ECF1] bg-white">
+              <!-- 2.1 -->
+              <tr class="hover:bg-[#FAFBFD] transition-colors">
+                <td class="px-2 py-2 border-r border-[#E8ECF1] text-center font-serif-display font-bold text-sm text-[#B08D57] align-top">2.1</td>
+                <td class="px-2.5 py-2 border-r border-[#E8ECF1] align-top leading-snug">
+                  <span class="block font-semibold text-[#0F2537]">No Personal Transactions</span>
+                  <span class="block text-slate-700 mt-0.5">
+                    During the Reporting Period (<span class="period-label font-semibold text-[#0F2537]">selected period</span>), I confirm that neither I nor any of my Connected Persons (including spouse, minor children, or accounts over which I exercise control/beneficial interest) executed any personal transactions in securities, futures, funds, or virtual assets.
+                  </span>
+                  <span class="block font-medium text-slate-600 mt-1.5">无个人交易声明</span>
+                  <span class="block text-slate-500">
+                    在申报期间（<span class="period-label font-semibold text-[#0F2537]">所选期间</span>）内，本人确认本人及本人之关连人士（包括配偶、未成年子女或本人拥有控制权/实益权益之账户）未进行任何证券、期货、基金或虚拟资产之个人交易。
+                  </span>
+                </td>
+                <td class="px-2 py-2 align-top space-y-2 bg-white">
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_1" value="yes" class="mt-0.5 accent-[#0F2537]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Confirmed – No Transactions</span>
+                      <span class="block text-[10px] text-slate-500">确认无交易</span>
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_1" value="no" data-exception="true" class="mt-0.5 accent-[#B91C1C]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Transactions Executed</span>
+                      <span class="block text-[10px] text-slate-500">有交易，见第 3 部分</span>
+                    </span>
+                  </label>
+                </td>
+              </tr>
+
+              <!-- 2.2 -->
+              <tr class="hover:bg-[#FAFBFD] transition-colors">
+                <td class="px-2 py-2 border-r border-[#E8ECF1] text-center font-serif-display font-bold text-sm text-[#B08D57] align-top">2.2</td>
+                <td class="px-2.5 py-2 border-r border-[#E8ECF1] align-top leading-snug">
+                  <span class="block font-semibold text-[#0F2537]">Investment Accounts Disclosure</span>
+                  <span class="block text-slate-700 mt-0.5">
+                    I confirm that all existing brokerage, bank investment, and virtual asset trading accounts held by me or my Connected Persons have been fully disclosed to Compliance, and no new accounts were opened during the Reporting Period without prior written approval.
+                  </span>
+                  <span class="block font-medium text-slate-600 mt-1.5">外部投资账户披露</span>
+                  <span class="block text-slate-500">
+                    本人确认本人及关连人士持有的所有外部券商、银行投资及虚拟资产交易账户已全部向合规部披露，且本期间内未在未经事先书面批准的情况下开立任何新账户。
+                  </span>
+                </td>
+                <td class="px-2 py-2 align-top space-y-2 bg-white">
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_2" value="yes" class="mt-0.5 accent-[#0F2537]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Confirmed – No New Accounts</span>
+                      <span class="block text-[10px] text-slate-500">确认无新增账户</span>
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_2" value="no" data-exception="true" class="mt-0.5 accent-[#B91C1C]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">New Account(s) Opened</span>
+                      <span class="block text-[10px] text-slate-500">有新增账户，见第 3 部分</span>
+                    </span>
+                  </label>
+                </td>
+              </tr>
+
+              <!-- 2.3 -->
+              <tr class="hover:bg-[#FAFBFD] transition-colors">
+                <td class="px-2 py-2 border-r border-[#E8ECF1] text-center font-serif-display font-bold text-sm text-[#B08D57] align-top">2.3</td>
+                <td class="px-2.5 py-2 border-r border-[#E8ECF1] align-top leading-snug">
+                  <span class="block font-semibold text-[#0F2537]">Pre-clearance &amp; Holding Period</span>
+                  <span class="block text-slate-700 mt-0.5">
+                    If any transactions were executed, I confirm that all trades obtained prior written pre-clearance from Compliance and strictly complied with the Company's minimum holding period and restricted list requirements (or select N/A if no transactions).
+                  </span>
+                  <span class="block font-medium text-slate-600 mt-1.5">预先审批及最短持有期</span>
+                  <span class="block text-slate-500">
+                    如本期间内有任何交易，本人确认所有交易均已事先获得合规部书面预先审批，并严格遵守公司最短持有期及限制名单要求（如无交易请勾选 N/A）。
+                  </span>
+                </td>
+                <td class="px-2 py-2 align-top space-y-2 bg-white">
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_3" value="yes" class="mt-0.5 accent-[#0F2537]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Confirmed</span>
+                      <span class="block text-[10px] text-slate-500">确认合规</span>
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_3" value="na" class="mt-0.5 accent-[#0F2537]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">N/A – No Transactions</span>
+                      <span class="block text-[10px] text-slate-500">不适用（无交易）</span>
+                    </span>
+                  </label>
+                </td>
+              </tr>
+
+              <!-- 2.4 -->
+              <tr class="hover:bg-[#FAFBFD] transition-colors">
+                <td class="px-2 py-2 border-r border-[#E8ECF1] text-center font-serif-display font-bold text-sm text-[#B08D57] align-top">2.4</td>
+                <td class="px-2.5 py-2 border-r border-[#E8ECF1] align-top leading-snug">
+                  <span class="block font-semibold text-[#0F2537]">Confidentiality &amp; Insider Dealing</span>
+                  <span class="block text-slate-700 mt-0.5">
+                    I confirm that I have not used, disclosed, or traded on any material non-public information (inside information), nor engaged in any front-running, market misconduct, or conflict-of-interest activity against the Company or its clients.
+                  </span>
+                  <span class="block font-medium text-slate-600 mt-1.5">保密及内幕交易防范</span>
+                  <span class="block text-slate-500">
+                    本人确认未利用、披露或基于任何重大非公开信息（内幕消息）进行交易，亦未从事任何抢先交易（老鼠仓）、市场失当行为或损害公司及客户利益的冲突活动。
+                  </span>
+                </td>
+                <td class="px-2 py-2 align-top space-y-2 bg-white">
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_4" value="yes" class="mt-0.5 accent-[#0F2537]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Confirmed</span>
+                      <span class="block text-[10px] text-slate-500">确认合规</span>
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_4" value="no" data-exception="true" class="mt-0.5 accent-[#B91C1C]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Exception Noted</span>
+                      <span class="block text-[10px] text-slate-500">有异常，见第 3 部分</span>
+                    </span>
+                  </label>
+                </td>
+              </tr>
+
+              <!-- 2.5 -->
+              <tr class="hover:bg-[#FAFBFD] transition-colors">
+                <td class="px-2 py-2 border-r border-[#E8ECF1] text-center font-serif-display font-bold text-sm text-[#B08D57] align-top">2.5</td>
+                <td class="px-2.5 py-2 border-r border-[#E8ECF1] align-top leading-snug">
+                  <span class="block font-semibold text-[#0F2537]">Fit and Proper &amp; Outside Business</span>
+                  <span class="block text-slate-700 mt-0.5">
+                    I confirm that I remain "Fit and Proper" under the SFC Fit and Proper Guidelines, with no new criminal charges, regulatory investigations, civil claims, financial difficulties, or undisclosed Outside Business Activities / Directorships.
+                  </span>
+                  <span class="block font-medium text-slate-600 mt-1.5">适当人选及外部职务</span>
+                  <span class="block text-slate-500">
+                    本人确认持续符合香港证监会《适当人选的指引》之要求，期间内无新增刑事指控、监管调查、民事诉讼、财务困难或未经披露的外部兼职/董事职务。
+                  </span>
+                </td>
+                <td class="px-2 py-2 align-top space-y-2 bg-white">
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_5" value="yes" class="mt-0.5 accent-[#0F2537]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Confirmed</span>
+                      <span class="block text-[10px] text-slate-500">确认符合</span>
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-1.5 cursor-pointer">
+                    <input type="radio" name="decl_2_5" value="no" data-exception="true" class="mt-0.5 accent-[#B91C1C]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Changes Reported</span>
+                      <span class="block text-[10px] text-slate-500">有变更，见第 3 部分</span>
+                    </span>
+                  </label>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: DISCLOSURE OF EXCEPTIONS, TRANSACTIONS, OR NEW ACCOUNTS -->
+      <section id="section3Container">
+        <div class="section-header">
+          <h3 class="text-sm font-semibold text-[#0F2537] leading-tight">
+            <span class="flex items-baseline">
+              <span class="section-index">03</span>
+              <span>
+                <span class="block tracking-wide">
+                  Disclosure of Exceptions, Transactions, or New Accounts
+                  <span id="section3RequiredBadge" class="hidden ml-2 px-2 py-0.5 text-[10px] font-bold bg-red-700 text-white rounded-full align-middle">
+                    * Required / 必填
+                  </span>
+                </span>
+                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">异常事项、个人交易或新增账户披露（如无请留空或填 N/A）</span>
+              </span>
+            </span>
+          </h3>
+        </div>
+
+        <div id="section3TableWrap" class="overflow-x-auto border border-[#D5DCE4] rounded bg-white transition-all duration-200">
+          <table class="w-full text-[11px] border-collapse">
+            <thead class="thead-ink-save">
+              <tr>
+                <th class="p-2 border-r border-[#D5DCE4] text-left w-[19%]">
+                  <span class="block font-semibold text-[#0F2537]">Broker / Platform</span>
+                  <span class="block font-normal text-[9.5px] text-slate-500">券商 / 平台名称</span>
+                </th>
+                <th class="p-2 border-r border-[#D5DCE4] text-left w-[19%]">
+                  <span class="block font-semibold text-[#0F2537]">Account No. / Holder</span>
+                  <span class="block font-normal text-[9.5px] text-slate-500">账户号码及持有人</span>
+                </th>
+                <th class="p-2 border-r border-[#D5DCE4] text-left w-[25%]">
+                  <span class="block font-semibold text-[#0F2537]">Details / Security &amp; Date</span>
+                  <span class="block font-normal text-[9.5px] text-slate-500">新增/交易明细及日期</span>
+                </th>
+                <th class="p-2 border-r border-[#D5DCE4] text-left w-[14%]">
+                  <span class="block font-semibold text-[#0F2537]">Approval Date</span>
+                  <span class="block font-normal text-[9.5px] text-slate-500">批准日期</span>
+                </th>
+                <th class="p-2 text-left w-[23%]">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div>
+                      <span class="block font-semibold text-[#0F2537]">Approval Basis / Ref.</span>
+                      <span class="block font-normal text-[9.5px] text-slate-500">批准依据或参考</span>
+                    </div>
+                    <!-- Click-only ? button (no hover flicker!) -->
+                    <button
+                      type="button"
+                      id="exemptHelpBtn"
+                      aria-expanded="false"
+                      aria-controls="exemptPopover"
+                      aria-label="Toggle exempted cases explanation"
+                      class="no-print flex-shrink-0 w-4 h-4 rounded-full bg-[#B08D57] text-white text-[10px] font-bold flex items-center justify-center hover:bg-[#C8AB78] transition cursor-pointer"
+                    >?</button>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="disclosureTableBody" class="divide-y divide-[#E8ECF1]">
+              <tr>
+                <td class="p-1.5 border-r border-[#CBD5E0]">
+                  <input type="text" placeholder="N/A if none" class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px]" />
+                </td>
+                <td class="p-1.5 border-r border-[#CBD5E0]">
+                  <input type="text" placeholder="N/A if none" class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px]" />
+                </td>
+                <td class="p-1.5 border-r border-[#CBD5E0]">
+                  <input type="text" placeholder="N/A if none" class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px]" />
+                </td>
+                <td class="p-1.5 border-r border-[#CBD5E0]">
+                  <input type="date" class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px] bg-white" />
+                </td>
+                <td class="p-1.5">
+                  <select class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px] bg-white">
+                    <option value="">-- Select / 请选择 --</option>
+                    <option value="Email Approval">Email Approval</option>
+                    <option value="Signed Pre-clearance Form">Signed Pre-clearance Form</option>
+                    <option value="Exempted / Not Required">Exempted / Not Required</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Add / Remove Row Buttons (Hidden on print) -->
+        <div class="no-print mt-3 flex items-center gap-2.5">
+          <button
+            type="button"
+            id="addRowBtn"
+            class="px-3.5 py-1.5 text-[11px] font-semibold text-[#0F2537] bg-[#F2F4F7] hover:bg-[#E2E8F0] border border-[#D5DCE4] rounded transition leading-tight text-center"
+          >
+            <span class="block">+ Add Row</span>
+            <span class="block text-[10px] font-normal text-[#4A5568]">新增行</span>
+          </button>
+          <button
+            type="button"
+            id="removeRowBtn"
+            class="px-3.5 py-1.5 text-[11px] font-semibold text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 rounded transition leading-tight text-center"
+          >
+            <span class="block">- Remove Row</span>
+            <span class="block text-[10px] font-normal text-red-600">减少行</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 3A: CONDITIONAL NON-ASSOCIATION & INDEPENDENCE SELF-DECLARATION -->
+      <section id="section3A" class="hidden">
+        <div class="section-header" style="border-bottom-color: #B08D57;">
+          <h3 class="text-sm font-semibold text-[#0F2537] leading-tight">
+            <span class="flex items-baseline">
+              <span class="section-index">3A</span>
+              <span>
+                <span class="block tracking-wide">Non-Association &amp; Independence Self-Declaration</span>
+                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">无关联及独立交易自我声明</span>
+              </span>
+            </span>
+          </h3>
+        </div>
+
+        <div class="p-5 border border-[#D5DCE4] border-l-4 border-l-[#B08D57] rounded bg-[#FBF8F3] text-xs leading-relaxed space-y-3.5">
+          <div class="text-slate-800 space-y-2">
+            <p class="font-semibold text-[#0F2537]">I hereby separately and unequivocally declare and confirm that all personal transactions, accounts, or matters disclosed in Section 3 above:</p>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li>Are <strong>completely independent of and have no association whatsoever</strong> with the business, advisory mandates, investment portfolios, funds, or client orders of Panorama United Asset Management Limited;</li>
+              <li>Were <strong>not executed using any material non-public information (inside information)</strong>, confidential research, or proprietary trading signals obtained through my employment or position;</li>
+              <li>Did <strong>not involve front-running, parallel trading, market misconduct, or any actual or potential conflict of interest</strong> with the Company or its clients/funds;</li>
+              <li>Did <strong>not utilize any Company funds, credit lines, systems, client assets, or corporate resources</strong>, and were financed solely by my own lawful personal resources.</li>
+            </ul>
+          </div>
+
+          <div class="pt-3 border-t border-[#E6DAC6] text-slate-600 space-y-2">
+            <p class="font-semibold text-[#0F2537]">本人谨此单独且明确地声明并确认，上述第 3 部分所披露之所有个人交易、账户或事项：</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>与上策資產管理有限公司之业务、投资顾问授权、投资组合、基金及客户指令<strong>完全独立，且无任何直接或间接关联</strong>；</li>
+              <li><strong>未利用</strong>因本人受雇或职务所获取的任何重大非公开信息（内幕消息）、保密研究报告或专有交易信号；</li>
+              <li><strong>不涉及</strong>任何抢先交易（老鼠仓）、平行交易、市场失当行为，亦与公司或客户/基金<strong>不存在任何实际或潜在利益冲突</strong>；</li>
+              <li><strong>未动用</strong>任何公司资金、授信额度、交易系统、客户资产或公司资源，完全由本人合法个人资金出资。</li>
+            </ul>
+          </div>
+
+          <!-- Single Required Checkbox (NO N/A option) -->
+          <div class="mt-3 pt-3 border-t border-[#E6DAC6] bg-white p-3.5 rounded border border-[#D5DCE4]">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input
+                type="checkbox"
+                id="nonAssociationConfirm"
+                name="nonAssociationConfirm"
+                value="confirmed"
+                class="mt-0.5 w-4 h-4 accent-[#0F2537] flex-shrink-0"
+              />
+              <span class="leading-snug">
+                <span class="block font-semibold text-[#0F2537]">Confirmed – Truly Independent &amp; Non-Associated</span>
+                <span class="block text-slate-500 mt-0.5">确认上述披露事项完全独立且与公司业务无任何关联</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ACKNOWLEDGMENT & SIGNATURE -->
+      <section>
+        <div class="section-header">
+          <h3 class="text-sm font-semibold text-[#0F2537] leading-tight">
+            <span class="flex items-baseline">
+              <span class="section-index">04</span>
+              <span>
+                <span class="block tracking-wide">Acknowledgment &amp; Signature</span>
+                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">确认及签署</span>
+              </span>
+            </span>
+          </h3>
+        </div>
+
+        <div class="p-4 bg-[#FBF8F3] border border-b-0 border-[#D5DCE4] rounded-t text-[11px] leading-relaxed text-slate-700">
+          <p>I hereby certify that the information provided in this declaration is true, accurate, and complete to the best of my knowledge. I understand that any false or misleading declaration may constitute a breach of the Company's Compliance Manual and applicable SFC regulations.</p>
+          <p class="mt-1 text-slate-500">本人谨此证明，本声明所载资料据本人所知均属真实、准确及完整。本人知悉任何虚假或误导性声明均可能违反公司合规手册及香港证监会相关法规。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 border border-[#D5DCE4] rounded-b bg-white">
+          <!-- Left: Employee Declaration -->
+          <div class="p-5 border-b md:border-b-0 md:border-r border-[#E8ECF1] flex flex-col justify-between gap-3.5">
+            <div class="space-y-3.5">
+              <div class="pb-1.5 border-b border-[#E8ECF1]">
+                <span class="bi-en text-xs text-[#0F2537] uppercase tracking-wider">Employee Declaration</span>
+                <span class="bi-zh text-[11px]">员工签署</span>
+              </div>
+
+              <div>
+                <div class="text-[11px] mb-1.5">
+                  <span class="bi-en">Signature (Handwritten)</span>
+                  <span class="bi-zh">员工签名（手写区）</span>
+                </div>
+                <div class="sig-box flex items-end justify-end p-2.5">
+                  <span class="text-[10px] text-slate-400 select-none tracking-wide">Sign here / 请在此处手写签署</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[11px] mb-1">
+                  <span class="bi-en">Name</span>
+                  <span class="bi-zh">姓名</span>
+                </div>
+                <div
+                  id="signatureNameDisplay"
+                  class="w-full px-3 py-1.5 text-sm font-semibold text-[#0F2537] bg-[#F8FAFC] border border-[#D5DCE4] rounded min-h-[36px]"
+                >—</div>
+              </div>
+            </div>
+
+            <div>
+              <label for="submissionDate" class="block text-[11px] mb-1">
+                <span class="bi-en">Date</span>
+                <span class="bi-zh">签署日期</span>
+              </label>
+              <input
+                type="text"
+                id="submissionDate"
+                name="submissionDate"
+                lang="en"
+                placeholder="YYYY-MM-DD"
+                onfocus="this.type='date'"
+                onblur="if(!this.value) this.type='text'"
+                class="w-full px-3 py-1.5 text-sm border rounded bg-white"
+              />
+            </div>
+          </div>
+
+          <!-- Right: For Compliance Use Only -->
+          <div class="p-5 flex flex-col justify-between gap-3.5 bg-[#FBFBFD]">
+            <div class="space-y-3.5">
+              <div class="pb-1.5 border-b border-[#E8ECF1]">
+                <span class="bi-en text-xs text-[#0F2537] uppercase tracking-wider">For Compliance Use Only</span>
+                <span class="bi-zh text-[11px]">合规部复核</span>
+              </div>
+
+              <div>
+                <div class="text-[11px] mb-1.5">
+                  <span class="bi-en">Signature (Handwritten)</span>
+                  <span class="bi-zh">复核人签名（手写区）</span>
+                </div>
+                <div class="sig-box flex items-end justify-end p-2.5">
+                  <span class="text-[10px] text-slate-400 select-none tracking-wide">Sign here / 请在此处手写签署</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="complianceOfficer" class="block text-[11px] mb-1">
+                  <span class="bi-en">Reviewed by</span>
+                  <span class="bi-zh">复核人</span>
+                </label>
+                <select
+                  id="complianceOfficer"
+                  name="complianceOfficer"
+                  class="w-full px-3 py-1.5 text-sm border rounded bg-white"
+                >
+                  <option value="">-- Select / 请选择 --</option>
+                  <option value="Hu Bingqing">Hu Bingqing</option>
+                  <option value="Tiffany Kuang">Tiffany Kuang</option>
+                </select>
+              </div>
+
+              <div>
+                <div class="text-[11px] mb-2">
+                  <span class="bi-en">Status</span>
+                  <span class="bi-zh">复核结论</span>
+                </div>
+                <div class="flex flex-wrap gap-5">
+                  <label class="flex items-start gap-2 cursor-pointer text-xs">
+                    <input type="radio" name="complianceStatus" value="pass" class="mt-0.5 accent-[#0F2537]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Noted / Pass</span>
+                      <span class="block text-[11px] text-slate-500">已阅 / 通过</span>
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-2 cursor-pointer text-xs">
+                    <input type="radio" name="complianceStatus" value="followup" class="mt-0.5 accent-[#B91C1C]" />
+                    <span class="leading-tight">
+                      <span class="block font-medium text-slate-800">Follow-up</span>
+                      <span class="block text-[11px] text-slate-500">需跟进</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="reviewDate" class="block text-[11px] mb-1">
+                <span class="bi-en">Review Date</span>
+                <span class="bi-zh">复核日期</span>
+              </label>
+              <input
+                type="text"
+                id="reviewDate"
+                name="reviewDate"
+                lang="en"
+                placeholder="YYYY-MM-DD"
+                readonly
+                class="w-full px-3 py-1.5 text-sm border rounded bg-[#F8FAFC] text-slate-700 cursor-not-allowed"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </form>
+
+  <!-- Fixed Help Popover rendered as direct child of <body> -->
+  <div id="exemptPopover" class="no-print" role="dialog" aria-label="Exempted cases explanation">
+    <div class="flex items-start justify-between gap-2 pb-2 mb-2 border-b border-white/15">
+      <div>
+        <p class="font-semibold text-[#DFC8A0] text-xs">Exempted / Not Required</p>
+        <p class="text-[10px] text-slate-300">豁免 / 无需预先审批情形</p>
+      </div>
+      <button type="button" id="closeHelpPopoverBtn" class="text-slate-300 hover:text-white text-base leading-none px-1">&times;</button>
+    </div>
+    <p class="font-semibold text-white mb-1">Common Examples:</p>
+    <ul class="list-disc pl-4 space-y-0.5 text-slate-200">
+      <li>SFC-authorized mutual funds &amp; broad-based ETFs</li>
+      <li>Regular Savings Plans (RSP) / auto-invest &amp; DRIP</li>
+      <li>Bank deposits, CDs &amp; money market products</li>
+      <li>Mandatory corporate actions (dividends, splits)</li>
+      <li>Inheritance, gifts &amp; non-discretionary transfers</li>
+    </ul>
+    <p class="font-semibold text-[#DFC8A0] mt-2.5 mb-1">常见情形：</p>
+    <ul class="list-disc pl-4 space-y-0.5 text-slate-200">
+      <li>证监会认可的公募基金及宽基 ETF</li>
+      <li>定期定额投资计划（RSP / 定投）及股息再投资</li>
+      <li>银行存款、大额存单及货币市场产品</li>
+      <li>强制性公司行动（派息、拆股等）</li>
+      <li>继承、赠与或无个人自主干预的账户转移</li>
+    </ul>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const declarationForm = document.getElementById("declarationForm");
+      const employeeNameInput = document.getElementById("employeeName");
+      const ceNumberInput = document.getElementById("ceNumber");
+      const signatureNameDisplay = document.getElementById("signatureNameDisplay");
+
+      const periodYearSelect = document.getElementById("periodYear");
+      const periodHalfSelect = document.getElementById("periodHalf");
+      const startDateInput = document.getElementById("startDate");
+      const endDateInput = document.getElementById("endDate");
+
+      const submissionDateInput = document.getElementById("submissionDate");
+      const reviewDateInput = document.getElementById("reviewDate");
+
+      const disclosureTableBody = document.getElementById("disclosureTableBody");
+      const addRowBtn = document.getElementById("addRowBtn");
+      const removeRowBtn = document.getElementById("removeRowBtn");
+      const section3Container = document.getElementById("section3Container");
+      const section3TableWrap = document.getElementById("section3TableWrap");
+      const section3RequiredBadge = document.getElementById("section3RequiredBadge");
+      const section3A = document.getElementById("section3A");
+
+      const exemptHelpBtn = document.getElementById("exemptHelpBtn");
+      const exemptPopover = document.getElementById("exemptPopover");
+      const closeHelpPopoverBtn = document.getElementById("closeHelpPopoverBtn");
+
+      const printBtn = document.getElementById("printBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const validationBanner = document.getElementById("validationBanner");
+      const closeBannerBtn = document.getElementById("closeBannerBtn");
+
+      // -------------------------------------------------------------
+      // 1. Real-Time Sync: Employee Name/CE & Submission/Review Dates
+      // -------------------------------------------------------------
+      function updateSignatureName() {
+        const name = employeeNameInput.value.trim();
+        const ce = ceNumberInput.value.trim();
+        if (!name && !ce) {
+          signatureNameDisplay.textContent = "—";
+        } else if (name && ce) {
+          signatureNameDisplay.textContent = `${name} (CE: ${ce})`;
+        } else {
+          signatureNameDisplay.textContent = name || `CE: ${ce}`;
+        }
+      }
+
+      employeeNameInput.addEventListener("input", updateSignatureName);
+      ceNumberInput.addEventListener("input", updateSignatureName);
+
+      submissionDateInput.addEventListener("input", function () {
+        reviewDateInput.value = submissionDateInput.value;
+      });
+      submissionDateInput.addEventListener("change", function () {
+        reviewDateInput.value = submissionDateInput.value;
+      });
+
+      // -------------------------------------------------------------
+      // 2. Period Dates Auto-Calculation (Year + Half-Year / 半年)
+      // -------------------------------------------------------------
+      function updatePeriodLabels() {
+        const labels = document.querySelectorAll(".period-label");
+        const start = startDateInput.value.trim();
+        const end = endDateInput.value.trim();
+        const text = start && end ? `${start} to ${end}` : "selected period";
+        labels.forEach((el) => {
+          el.textContent = text;
+        });
+      }
+
+      function updatePeriodDates() {
+        const year = periodYearSelect.value;
+        const half = periodHalfSelect.value;
+
+        if (!year || !half) {
+          startDateInput.value = "";
+          endDateInput.value = "";
+        } else if (half === "H1") {
+          startDateInput.value = `${year}-01-01`;
+          endDateInput.value = `${year}-06-30`;
+        } else if (half === "H2") {
+          startDateInput.value = `${year}-07-01`;
+          endDateInput.value = `${year}-12-31`;
+        }
+
+        updatePeriodLabels();
+      }
+
+      periodYearSelect.addEventListener("change", updatePeriodDates);
+      periodHalfSelect.addEventListener("change", updatePeriodDates);
+
+      // -------------------------------------------------------------
+      // 3. Fixed-Position Help Popover (? icon)
+      // -------------------------------------------------------------
+      function closeHelpPopover() {
+        exemptPopover.style.display = "none";
+        exemptHelpBtn.setAttribute("aria-expanded", "false");
+      }
+
+      function isHelpPopoverOpen() {
+        return exemptPopover.style.display === "block";
+      }
+
+      function positionHelpPopover() {
+        const rect = exemptHelpBtn.getBoundingClientRect();
+        const popoverWidth = Math.min(316, window.innerWidth - 24);
+        const popoverHeight = exemptPopover.offsetHeight || 270;
+
+        let left = rect.right - popoverWidth;
+        if (left < 12) left = 12;
+        if (left + popoverWidth > window.innerWidth - 12) {
+          left = window.innerWidth - popoverWidth - 12;
+        }
+
+        let top = rect.bottom + 8;
+        if (top + popoverHeight > window.innerHeight - 12) {
+          top = Math.max(12, rect.top - popoverHeight - 8);
+        }
+
+        exemptPopover.style.left = `${left}px`;
+        exemptPopover.style.top = `${top}px`;
+      }
+
+      function toggleHelpPopover() {
+        if (isHelpPopoverOpen()) {
+          closeHelpPopover();
+        } else {
+          exemptPopover.style.display = "block";
+          exemptHelpBtn.setAttribute("aria-expanded", "true");
+          positionHelpPopover();
+        }
+      }
+
+      exemptHelpBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggleHelpPopover();
+      });
+
+      exemptPopover.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+
+      closeHelpPopoverBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        closeHelpPopover();
+      });
+
+      // Close popover on outside click, Escape, scroll, or resize repositioning
+      document.addEventListener("click", function (e) {
+        if (isHelpPopoverOpen() && !exemptPopover.contains(e.target) && e.target !== exemptHelpBtn) {
+          closeHelpPopover();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeHelpPopover();
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        if (isHelpPopoverOpen()) positionHelpPopover();
+      });
+
+      window.addEventListener("scroll", function () {
+        if (isHelpPopoverOpen()) positionHelpPopover();
+      }, true);
+
+      // -------------------------------------------------------------
+      // 4. Conditional Visibility (Section 3A) & Validation State
+      // -------------------------------------------------------------
+      function hasSection2ExceptionSelected() {
+        return Boolean(declarationForm.querySelector('input[type="radio"][data-exception="true"]:checked'));
+      }
+
+      function hasSection3MeaningfulContent() {
+        const fields = disclosureTableBody.querySelectorAll('input[type="text"], input[type="date"], select');
+        for (const field of fields) {
+          const val = field.value.trim().toLowerCase();
+          if (val !== "" && val !== "n/a" && val !== "na" && val !== "-") {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function updateConditionalStates() {
+        const hasException = hasSection2ExceptionSelected();
+        const hasContent = hasSection3MeaningfulContent();
+
+        if (hasContent) {
+          section3A.classList.remove("hidden");
+        } else {
+          section3A.classList.add("hidden");
+        }
+
+        section3TableWrap.classList.remove("section3-required-border", "section3-valid-border");
+        if (hasException && !hasContent) {
+          section3RequiredBadge.classList.remove("hidden");
+          section3TableWrap.classList.add("section3-required-border");
+        } else if (hasException && hasContent) {
+          section3RequiredBadge.classList.add("hidden");
+          section3TableWrap.classList.add("section3-valid-border");
+          validationBanner.classList.add("hidden");
+        } else {
+          section3RequiredBadge.classList.add("hidden");
+          validationBanner.classList.add("hidden");
+        }
+      }
+
+      declarationForm.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener("change", updateConditionalStates);
+      });
+      disclosureTableBody.addEventListener("input", updateConditionalStates);
+      disclosureTableBody.addEventListener("change", updateConditionalStates);
+
+      // -------------------------------------------------------------
+      // 5. Add / Remove Row Controls (Section 3)
+      // -------------------------------------------------------------
+      function createDisclosureRow() {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="p-1.5 border-r border-[#CBD5E0]">
+            <input type="text" placeholder="N/A if none" class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px]" />
+          </td>
+          <td class="p-1.5 border-r border-[#CBD5E0]">
+            <input type="text" placeholder="N/A if none" class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px]" />
+          </td>
+          <td class="p-1.5 border-r border-[#CBD5E0]">
+            <input type="text" placeholder="N/A if none" class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px]" />
+          </td>
+          <td class="p-1.5 border-r border-[#CBD5E0]">
+            <input type="date" class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px] bg-white" />
+          </td>
+          <td class="p-1.5">
+            <select class="w-full px-1.5 py-1 border border-[#CBD5E0] rounded text-[11px] bg-white">
+              <option value="">-- Select / 请选择 --</option>
+              <option value="Email Approval">Email Approval</option>
+              <option value="Signed Pre-clearance Form">Signed Pre-clearance Form</option>
+              <option value="Exempted / Not Required">Exempted / Not Required</option>
+            </select>
+          </td>
+        `;
+        return tr;
+      }
+
+      addRowBtn.addEventListener("click", function () {
+        disclosureTableBody.appendChild(createDisclosureRow());
+      });
+
+      removeRowBtn.addEventListener("click", function () {
+        if (disclosureTableBody.rows.length > 1) {
+          disclosureTableBody.deleteRow(disclosureTableBody.rows.length - 1);
+          updateConditionalStates();
+        }
+      });
+
+      // -------------------------------------------------------------
+      // 6. Mandatory Print Validation & Reset
+      // -------------------------------------------------------------
+      printBtn.addEventListener("click", function () {
+        const hasException = hasSection2ExceptionSelected();
+        const hasContent = hasSection3MeaningfulContent();
+
+        if (hasException && !hasContent) {
+          validationBanner.classList.remove("hidden");
+          section3Container.scrollIntoView({ behavior: "smooth", block: "center" });
+          const firstInput = disclosureTableBody.querySelector('input[type="text"]');
+          if (firstInput) firstInput.focus();
+          return;
+        }
+
+        closeHelpPopover();
+        validationBanner.classList.add("hidden");
+        window.print();
+      });
+
+      closeBannerBtn.addEventListener("click", function () {
+        validationBanner.classList.add("hidden");
+      });
+
+      resetBtn.addEventListener("click", function () {
+        declarationForm.reset();
+        periodYearSelect.value = "";
+        periodHalfSelect.value = "";
+        startDateInput.value = "";
+        endDateInput.value = "";
+        submissionDateInput.type = "text";
+        submissionDateInput.value = "";
+        reviewDateInput.value = "";
+        closeHelpPopover();
+        updateSignatureName();
+        updatePeriodLabels();
+        validationBanner.classList.add("hidden");
+        updateConditionalStates();
+      });
+    });
+  </script>
+</body>
+</html>
